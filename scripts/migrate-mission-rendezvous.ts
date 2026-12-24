@@ -1,4 +1,5 @@
-// Idempotent migration: adds rendezvous columns to the `missions` table.
+// Idempotent migration: creates the `missions` table on a fresh database and
+// adds its rendezvous columns.
 //
 // Wizard step 5 (Rendezvous.tsx) captures a map pin (lat/lng) and a UTC
 // datetime, both held on window.MissionState. Until this script runs, those
@@ -6,8 +7,8 @@
 // the missions row had no columns for them, so admin detail pages showed
 // nothing about WHERE/WHEN the deployment was supposed to happen.
 //
-// Safe to re-run: every ALTER is gated on a column-exists check via
-// `PRAGMA table_info(missions)`.
+// Safe to re-run: the table is only created when missing, and every ALTER is
+// gated on a column-exists check via `PRAGMA table_info(missions)`.
 //
 // Run once with:
 //   bun run scripts/migrate-mission-rendezvous.ts
@@ -33,6 +34,21 @@ async function addColumnIfMissing(
 }
 
 async function main() {
+  console.log("→ missions table");
+  await db.execute(`CREATE TABLE IF NOT EXISTS missions (
+    id TEXT PRIMARY KEY,
+    user_email TEXT NOT NULL,
+    principal_count INTEGER NOT NULL,
+    tier_name TEXT NOT NULL,
+    dress_code_id TEXT NOT NULL,
+    motorcade_json TEXT NOT NULL,
+    total_cost_cents INTEGER NOT NULL,
+    duration_hours INTEGER NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+  )`);
+  console.log("   ✓ missions ready");
+
   console.log("→ upgrading missions: rendezvous columns");
   // Three nullable columns so old rows (created before this migration) stay
   // valid. Lat/lng are decimal degrees. rendezvous_at stores whatever the

@@ -79,7 +79,7 @@ Order matters — auth tables first, then admin catalog, then the additive colum
 bun run scripts/migrate-auth.ts                    # creates users + sessions
 bun run scripts/migrate-auth-v2.ts                 # adds phone + country
 bun run scripts/migrate-admin.ts                   # 6 catalog tables + seeds
-bun run scripts/migrate-mission-rendezvous.ts      # adds rendezvous columns to missions
+bun run scripts/migrate-mission-rendezvous.ts      # creates missions + its rendezvous columns
 bun run scripts/migrate-pricing-vehicle-unify.ts   # moves vehicle pricing onto vehicles.price_cents
 ```
 
