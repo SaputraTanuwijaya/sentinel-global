@@ -282,7 +282,7 @@ Then visit `http://localhost:3000`. The container reads the same six required en
 ### What the Dockerfile does
 
 1. **Builder** installs all deps (incl. dev) → runs `bun run build` (Tailwind minify + two `bun build --minify` bundles) → re-runs `bun install --production` to drop ~150MB of dev deps before they cross to the runtime stage.
-2. **Runner** copies `node_modules`, `src/`, `package.json`, and `tsconfig.json` only. The tsconfig is non-obvious but essential — Bun reads it at runtime for the JSX factory (`Html.createElement`); without it, the server crashes on boot with `Cannot find module 'react/jsx-runtime'`.
+2. **Runner** copies `node_modules`, `src/`, `scripts/` (so migrations can run in the container), `package.json`, and `tsconfig.json` only. The tsconfig is non-obvious but essential — Bun reads it at runtime for the JSX factory (`Html.createElement`); without it, the server crashes on boot with `Cannot find module 'react/jsx-runtime'`.
 3. `.dockerignore` excludes secrets (`.env*`), local config (`.claude/`, `docs/`), and the three built artifacts (`src/public/js/index.js`, `src/public/js/admin.js`, `src/public/styles.css`) so the image always reflects a fresh build, not a stale dev copy.
 
 ### Known limitations

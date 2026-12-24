@@ -32,6 +32,8 @@ USER bun
 
 COPY --from=builder --chown=bun:bun /app/node_modules ./node_modules
 COPY --from=builder --chown=bun:bun /app/src ./src
+# Migrations run from inside the image (README, "Build & run").
+COPY --from=builder --chown=bun:bun /app/scripts ./scripts
 COPY --from=builder --chown=bun:bun /app/package.json ./
 # Bun reads tsconfig.json at runtime for the JSX factory (Html.createElement);
 # without it, JSX falls back to React's automatic runtime and the server
