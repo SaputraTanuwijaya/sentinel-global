@@ -27,7 +27,7 @@ Built as a portfolio piece to explore how far a **modular Bun + Elysia monolith*
 | 3D Engine   | [Three.js](https://threejs.org) with DRACO-compressed GLBs |
 | Database    | [Turso](https://turso.tech) (libSQL) via `@libsql/client` |
 | Auth        | `@elysiajs/jwt` for admin · `arctic` for Google OAuth · `Bun.password` (argon2id) for passwords |
-| Maps        | [Leaflet](https://leafletjs.com) with OpenStreetMap geocoding |
+| Maps        | [Leaflet](https://leafletjs.com) with OpenStreetMap tiles and geocoding (no API key) |
 
 ---
 

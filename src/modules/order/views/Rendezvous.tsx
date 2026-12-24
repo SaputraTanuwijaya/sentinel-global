@@ -309,8 +309,13 @@ export const Rendezvous = () => {
                         attributionControl: false
                     });
 
-                    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-                        maxZoom: 20
+                    // OpenStreetMap needs no API key, but its tile policy requires
+                    // this credit to stay visible. Bottom left: the panel covers
+                    // the right side. The CSS below turns the tiles dark.
+                    L.control.attribution({ position: 'bottomleft', prefix: false }).addTo(map);
+                    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
                     }).addTo(map);
 
                     map.on('click', (e) => {
@@ -476,6 +481,16 @@ export const Rendezvous = () => {
             .leaflet-container {
                 background: #0a0a0a;
                 cursor: crosshair !important;
+            }
+            .leaflet-tile-pane {
+                filter: invert(1) grayscale(1) brightness(0.85) contrast(1.1);
+            }
+            .leaflet-container .leaflet-control-attribution {
+                background: rgba(0, 0, 0, 0.6);
+                color: #a1a1aa;
+            }
+            .leaflet-container .leaflet-control-attribution a {
+                color: #d4d4d8;
             }
             .custom-div-icon {
                 background: transparent;
