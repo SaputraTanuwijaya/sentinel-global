@@ -326,4 +326,4 @@ Railway, Render, and Koyeb all work the same way — point at the Dockerfile, se
 
 ## License
 
-Personal portfolio project. All rights reserved.
+The code is under the [MIT License](LICENSE). The visual assets (3D models, textures, images, videos) are not: they are for demonstration and portfolio viewing only, see [LICENSE_ASSETS.txt](src/public/assets/LICENSE_ASSETS.txt).
