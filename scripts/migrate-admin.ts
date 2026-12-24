@@ -181,6 +181,9 @@ type Vehicle = {
   description: string;
   model_path: string;
   thumbnail_path: string;
+  // Hourly rate for a fresh install: the retired `vehicle_role.*` rate of the
+  // primary category. INSERT OR IGNORE keeps prices an admin already set.
+  price_cents: number;
 };
 
 // Per-vehicle Y-axis rotation correction (degrees). Some GLBs are authored
@@ -261,6 +264,7 @@ const VEHICLES: Vehicle[] = [
       "Class-7 Armored Transport. Features run-flat tires, reinforced chassis, and explosive protection.",
     model_path: "/public/assets/models/CadillacEscalade_Optimized-v1.glb",
     thumbnail_path: "/public/assets/images/Escalade_Icon.jpeg",
+    price_cents: 10000,
   },
   {
     id: "G63",
@@ -271,6 +275,7 @@ const VEHICLES: Vehicle[] = [
       "Counter Assault Team unit. Integrated weapons storage and rapid egress points for tactical operators.",
     model_path: "/public/assets/models/MercedesAMGG63_Optimized-v1.glb",
     thumbnail_path: "/public/assets/images/G63AMG_Icon.jpeg",
+    price_cents: 15000,
   },
   {
     id: "Suburban",
@@ -281,6 +286,7 @@ const VEHICLES: Vehicle[] = [
       "Support and ECM platform. Carries trauma kits, signal-jamming suite, and secure comms uplink.",
     model_path: "/public/assets/models/ChevroletSuburban_Optimized-v1.glb",
     thumbnail_path: "/public/assets/images/Suburban_Icon.jpeg",
+    price_cents: 7000,
   },
   {
     id: "F150",
@@ -291,6 +297,7 @@ const VEHICLES: Vehicle[] = [
       "Heavy pursuit and ramming vehicle. Bull bars and high-torque engine for roadblock clearance.",
     model_path: "/public/assets/models/FordF150_Optimized-v3.glb",
     thumbnail_path: "/public/assets/images/F150_Icon.jpeg",
+    price_cents: 7000,
   },
   {
     id: "BMW",
@@ -301,6 +308,7 @@ const VEHICLES: Vehicle[] = [
       "Rapid advance scout. Used for traffic clearing and early threat detection in dense urban environments.",
     model_path: "/public/assets/models/BMW-S1000RR_Optimized-v1.glb",
     thumbnail_path: "/public/assets/images/S1000RR_Icon.jpeg",
+    price_cents: 3000,
   },
   {
     id: "Electra",
@@ -311,6 +319,7 @@ const VEHICLES: Vehicle[] = [
       "Heavy escort cruiser. Optimized for motorcade stability with high-visibility tactical presence.",
     model_path: "/public/assets/models/Electra_Optimized-v1.glb",
     thumbnail_path: "/public/assets/images/ElectraGlide_Icon.jpeg",
+    price_cents: 3000,
   },
 ];
 
@@ -485,7 +494,7 @@ async function run() {
       sql: `INSERT OR IGNORE INTO vehicles
             (id, label, category, categories, description, model_path, thumbnail_path,
              scale, price_cents, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, 1.0, 0, 'active')`,
+            VALUES (?, ?, ?, ?, ?, ?, ?, 1.0, ?, 'active')`,
       args: [
         v.id,
         v.label,
@@ -494,6 +503,7 @@ async function run() {
         v.description,
         v.model_path,
         v.thumbnail_path,
+        v.price_cents,
       ],
     });
   }
